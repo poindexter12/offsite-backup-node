@@ -36,6 +36,16 @@ case "$ROLE" in
 esac
 echo "[supervisor] role: $ROLE"
 
+# REST_PRIVATE_REPOS (opt-in, default off): run rest-server with
+# --private-repos, so each htpasswd user can reach only /<user>/... repos.
+# Validated up front: a typo must not silently fall back to shared repos.
+REST_PRIVATE_FLAG=()
+case "$(printf '%s' "${REST_PRIVATE_REPOS:-false}" | tr '[:upper:]' '[:lower:]')" in
+  true|1|yes) REST_PRIVATE_FLAG=(--private-repos) ;;
+  false|0|no|"") ;;
+  *) echo "[supervisor] FATAL: REST_PRIVATE_REPOS='$REST_PRIVATE_REPOS' is not recognised (true/1/yes or false/0/no)"; exit 1 ;;
+esac
+
 # Park (don't crash-loop) when the container filesystem is nearly full. On
 # Unraid `df /` here reports the free space of docker.img itself — the exact
 # resource whose exhaustion wedges btrfs, dockerd, and then the whole host.
@@ -105,8 +115,10 @@ if [ ! -f "$HTPASSWD_FILE" ] && [ -n "${REST_HTPASSWD:-}" ]; then
   HTPASSWD_FILE=/run/restic-htpasswd
   echo "[rest-server] using htpasswd from REST_HTPASSWD env"
 fi
+[ ${#REST_PRIVATE_FLAG[@]} -gt 0 ] && echo "[rest-server] private repos ON (REST_PRIVATE_REPOS)"
 rest-server --path /data --append-only \
   --htpasswd-file "$HTPASSWD_FILE" \
+  ${REST_PRIVATE_FLAG[@]+"${REST_PRIVATE_FLAG[@]}"} \
   --prometheus --prometheus-no-auth > >(prefix rest-server) 2>&1 &
 REST_PID=$!
 

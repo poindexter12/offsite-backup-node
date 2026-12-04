@@ -136,6 +136,7 @@ All options, with defaults (see `env.example`):
 | `LOKI_PUSH_URL` | *(empty)* | log receiver on the operator's bridge node |
 | `MAX_DOWN_MBIT` | `0` | bandwidth cap on incoming backup traffic, Mbit/s; `0` = unlimited |
 | `MAX_UP_MBIT` | `0` | bandwidth cap on outgoing restore/telemetry traffic, Mbit/s; `0` = unlimited |
+| `REST_PRIVATE_REPOS` | `false` | opt-in: run rest-server with `--private-repos`, so each htpasswd user reaches only repos under `/<user>/` (others get 401). Accepts `true`/`1`/`yes` or `false`/`0`/`no`, case-insensitive; any other value stops the container at startup |
 
 ## Bandwidth cap (yours)
 
