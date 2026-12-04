@@ -37,6 +37,7 @@ docker run -d --name "$NAME" \
   -e LOKI_PUSH_URL="${LOKI_PUSH_URL:-}" \
   -e MAX_UP_MBIT="${MAX_UP_MBIT:-0}" \
   -e MAX_DOWN_MBIT="${MAX_DOWN_MBIT:-0}" \
+  -e REST_PRIVATE_REPOS="${REST_PRIVATE_REPOS:-false}" \
   -v "$PWD/config/tailscaled:/var/lib/tailscale" \
   -v "$PWD/config/restic:/config/restic:ro" \
   -v "$DATA_PATH:/data" \

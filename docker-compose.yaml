@@ -42,6 +42,7 @@ services:
       LOKI_PUSH_URL: ${LOKI_PUSH_URL}
       MAX_UP_MBIT: ${MAX_UP_MBIT:-0}
       MAX_DOWN_MBIT: ${MAX_DOWN_MBIT:-0}
+      REST_PRIVATE_REPOS: ${REST_PRIVATE_REPOS:-false}
     volumes:
       - ${CONFIG_ROOT:-./config}/tailscaled:/var/lib/tailscale
       - ${CONFIG_ROOT:-./config}/restic:/config/restic:ro
